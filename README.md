@@ -169,6 +169,22 @@ mgm_model = MGMInferencePipeline.from_pretrained(
 
 ### Installation
 
+#### Install as a package (pip)
+
+You can install TaDiCodec directly as a Python package from the project root:
+
+- CPU runtime (default):
+  - `pip install .`
+- Editable/development install:
+  - `pip install -e .`
+- Optional extras:
+  - GPU ONNX runtime: `pip install .[gpu]`
+  - LLM-based TTS deps: `pip install .[llm]`
+  - MGM TTS deps: `pip install .[mgm]`
+  - All extras: `pip install .[all]`
+
+Note: PyTorch wheels are platform-specific. If you need a particular CUDA build, install PyTorch first following https://pytorch.org/get-started/locally/ and then install this package with `--no-deps` if desired.
+
 #### Conda Linux
 
 Select one of the 2 pytorch lines depending on your hardware
@@ -293,17 +309,16 @@ All models support automatic download from Hugging Face! Simply use the Hugging 
 
 ```python
 # Models will be automatically downloaded on first use
+# You can import via the original path...
 from models.tts.tadicodec.inference_tadicodec import TaDiCodecPipline
 from models.tts.llm_tts.inference_llm_tts import TTSInferencePipeline
 
+# ...or via the tadicodec alias namespace (recommended for users of this package)
+from tadicodec.models.tts.tadicodec.inference_tadicodec import TaDiCodecPipline as TaDiCodecPiplineAlias
+from tadicodec.models.tts.llm_tts.inference_llm_tts import TTSInferencePipeline as TTSInferencePipelineAlias
+
 # Auto-download TaDiCodec
 tokenizer = TaDiCodecPipline.from_pretrained("amphion/TaDiCodec")
-
-# Auto-download TTS pipeline (downloads both TaDiCodec and LLM)
-pipeline = TTSInferencePipeline.from_pretrained(
-    tadicodec_path="amphion/TaDiCodec",
-    llm_path="amphion/TaDiCodec-TTS-AR-Qwen2.5-0.5B"
-)
 ```
 
 **Note**: Models are cached locally after first download for faster subsequent use.

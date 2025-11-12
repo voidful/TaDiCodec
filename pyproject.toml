@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tadicodec"
+version = "0.1.0"
+description = "TaDiCodec: Text-aware Diffusion Speech Tokenizer and TTS pipelines"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [
+  { name="TaDiCodec Authors" }
+]
+keywords = ["tts", "audio", "speech", "diffusion", "codec", "tokenizer"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+]
+# Core dependencies minimal runtime for tokenizer + vocoder
+# Heavy model-specific deps moved to extras
+dependencies = [
+  # Removed setuptools (not needed at runtime)
+  "ruamel.yaml",
+  "tqdm",
+  "tensorboard",
+  "tensorboardX",
+  "torch",
+  "huggingface_hub",
+  "transformers>=4.45.0",  # bump from 4.42.4 to avoid reported CVEs
+  "librosa",
+  "phonemizer",
+  "g2p_en",
+  "accelerate",
+  "zhconv",
+  "zhon",
+  "jieba",
+  "unidecode",
+  "pypinyin",
+  "omegaconf",
+  "pyworld",
+  "LangSegment",
+  "onnxruntime",
+  "pyopenjtalk",
+  "pykakasi",
+  "peft",
+  "resampy",
+  "numpy",
+  "scipy",
+  "json5",
+  "safetensors",
+  "soundfile",
+]
+
+[project.optional-dependencies]
+# GPU specific acceleration
+gpu = ["onnxruntime-gpu"]
+# LLM-based TTS (autoregressive + MGM) extras
+llm = [
+  "modelscope",
+  "timm",
+  "jiwer",
+  "py3langid",
+  "openai-whisper",
+  "funasr",
+  "oss2",
+]
+mgm = [
+  "modelscope",
+  "timm",
+]
+# Training convenience (formatting, etc.)
+train = ["black"]
+dev = ["black", "pytest"]
+# Full set (union of all extras; no self-reference)
+all = [
+  "onnxruntime-gpu",
+  "modelscope",
+  "timm",
+  "jiwer",
+  "py3langid",
+  "openai-whisper",
+  "funasr",
+  "oss2",
+  "black",
+  "pytest",
+]
+
+[project.scripts]
+# CLI entrypoints
+"tadicodec-train" = "bins.tts.train:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["egs*", "use_examples*", "pics*"]
+
+[tool.setuptools.package-data]
+# Add configs if runtime requires them (uncomment if needed)
+# tadicodec = ["config/*.json"]

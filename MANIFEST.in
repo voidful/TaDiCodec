@@ -1,0 +1,9 @@
+# Include top-level readme
+include README.md
+include LICENSE
+# Optionally include default configs if any are needed at runtime
+recursive-include config *.json
+# Exclude large example assets from source distribution
+prune use_examples
+prune pics
+prune egs
