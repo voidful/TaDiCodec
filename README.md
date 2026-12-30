@@ -28,6 +28,8 @@
 
 ---
 
+Choose one [usage example](use_examples) and record the checkpoint, sample rate and number of tokens for a fixed audio segment. When comparing reconstructions, use the same decoding settings and check the final segment for unexpected padding. [Configurations](config) · [Tests](tests) · [Dependencies](requirements.txt)
+
 ## 📋 Overview
 
 This repository is designed to provide comprehensive implementations for our series of diffusion-based speech tokenizer research works. Currently, it primarily features [**TaDiCodec**](https://arxiv.org/abs/2508.16790), with plans to include additional in-progress works in the future. Specifically, the repository includes:
